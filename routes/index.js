@@ -4,4 +4,5 @@
  */
 
 exports.index = function(req, res){
-  res.render('index', { title: 'Andrew N Stewart' ))
+  res.render('index', { title: 'Andrew N Stewart' });
+}

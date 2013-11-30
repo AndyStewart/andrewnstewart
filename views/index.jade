@@ -1,2 +1,18 @@
-h1= title
-p Welcome to #{title}
+extends layout
+block mainContent
+  h1= title
+  section(id=bio)
+    ul
+      li Wirral, UK based, Software developer and try hard badminton player.
+  section(id='social')
+    h2 Social
+    ul
+      li#twitter Twitter
+      li#github Github
+      li#xbox Xbox
+
+  section(id='links')
+    h2 Family Links
+    ul
+      li#sis Sis
+      li#father Father
