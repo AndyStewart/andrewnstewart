@@ -1,8 +1,26 @@
 body {
   padding: 50px;
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+ "Open Sans",Calibri,Candara,Arial,sans-serif;
 }
 
-a {
-  color: #00B7FF;
+#bio h1 {
+  font-size: 67.5px;
+}
+
+#social {
+  margin-top: 100px;
+}
+
+#social img {
+  margin-bottom: 10px;
+}
+
+#github,
+#badminton{
+  padding-left: 120px;
+}
+
+h2 {
+  color: #9d9d9d;
 }
