@@ -8,6 +8,12 @@ body {
   font-size: 67.5px;
 }
 
+
+
+#social h2 {
+  font-size: 16pt;
+}
+
 #social {
   margin-top: 100px;
 }
@@ -30,3 +36,25 @@ body {
 h2 {
   color: #9d9d9d;
 }
+
+
+@media (max-width: 768px) {
+  #bio h1 { 
+    font-size: 20pt;
+  }
+
+  #social h2 {
+    font-size: 16pt;
+    display: none;
+  }
+  #social {
+    margin-top: 20px;
+  }
+
+  #twitter img, 
+  #github img {
+  margin-top: 15px;
+}
+
+}
+
