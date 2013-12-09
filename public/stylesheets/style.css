@@ -12,13 +12,19 @@ body {
   margin-top: 100px;
 }
 
-#social img {
-  margin-bottom: 10px;
+#twitter img, 
+#github img {
+  margin-top: 25px;
 }
 
-#github,
-#badminton{
-  padding-left: 120px;
+#social img:hover {
+      -webkit-filter: hue-rotate(240deg) saturate(3.3); 
+      filter: hue-rotate(240deg) saturate(3.3); 
+   }
+
+#social img {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 h2 {
