@@ -1,13 +1,12 @@
 {
-    "name": "AndrewNStewart"
-  , "version": "0.0.1"
-  , "private": true
-  , "scripts": {
-    "start": "node app.js"
-},
-  "main": "app.js",
-  "dependencies": {
-      "express": "3.4.6"
-    , "jade": "*"
-  }
+    "name": "AndrewNStewart",
+    "version": "0.0.1",
+    "main": "index.js",
+    "scripts": {
+        "start": "node app.js"
+    },
+    "dependencies": {
+        "express": "3.4.6",
+        "jade": "*"
+    }
 }
