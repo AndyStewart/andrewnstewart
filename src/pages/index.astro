@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+import { getCollection } from "astro:content";
+
+const posts = await getCollection("blog");
+const sortedPosts = posts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Andrew Stewart</title>
+    <meta name="description" content="Personal notes and writing by Andrew Stewart." />
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="site-header">
+        <p class="eyebrow">Personal Blog</p>
+        <h1>Andrew Stewart</h1>
+        <p class="intro">
+          Notes on software, projects, and things worth writing down.
+        </p>
+      </header>
+
+      <section class="post-list" aria-labelledby="latest-posts">
+        <h2 id="latest-posts">Latest Posts</h2>
+        {
+          sortedPosts.map((post) => (
+            <article class="post-preview">
+              <a href={`/blog/${post.slug}/`}>
+                <h3>{post.data.title}</h3>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                  })}
+                </time>
+                <p>{post.data.description}</p>
+              </a>
+            </article>
+          ))
+        }
+      </section>
+    </main>
+  </body>
+</html>
