@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-05-13T18:51:30Z",
+  "title": "Design System: Andrew Stewart",
+  "extensions": {
+    "colorMeta": {
+      "clean-canvas": {
+        "role": "neutral",
+        "displayName": "Clean Canvas",
+        "canonical": "#f8faf8",
+        "tonalRamp": ["#fffffb", "#f8faf8", "#d9dfdc"]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#fffffb",
+        "tonalRamp": ["#fffffb", "#f8faf8", "#d9dfdc"]
+      },
+      "ink-charcoal": {
+        "role": "neutral",
+        "displayName": "Ink Charcoal",
+        "canonical": "#182126",
+        "tonalRamp": ["#5f6970", "#182126"]
+      },
+      "quiet-graphite": {
+        "role": "neutral",
+        "displayName": "Quiet Graphite",
+        "canonical": "#5f6970",
+        "tonalRamp": ["#d9dfdc", "#5f6970", "#182126"]
+      },
+      "header-orange": {
+        "role": "primary",
+        "displayName": "Header Orange",
+        "canonical": "#f05a28",
+        "tonalRamp": ["#ffb39a", "#f05a28", "#9f2d12"]
+      },
+      "link-teal": {
+        "role": "primary",
+        "displayName": "Link Teal",
+        "canonical": "#008f8a",
+        "tonalRamp": ["#a3ded8", "#008f8a", "#005e5b"]
+      },
+      "topic-chartreuse": {
+        "role": "secondary",
+        "displayName": "Topic Chartreuse",
+        "canonical": "#a6c63a",
+        "tonalRamp": ["#ddea99", "#a6c63a", "#657817"]
+      },
+      "secondary-violet": {
+        "role": "secondary",
+        "displayName": "Secondary Violet",
+        "canonical": "#6658ff",
+        "tonalRamp": ["#c5c0ff", "#6658ff", "#3529a8"]
+      },
+      "fine-rule": {
+        "role": "neutral",
+        "displayName": "Fine Rule",
+        "canonical": "#d9dfdc",
+        "tonalRamp": ["#f8faf8", "#d9dfdc", "#b9c3bf"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage masthead and post titles only. Large enough to brand the page, capped to avoid a poster-like first viewport."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major homepage sections and feature blocks."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small structural labels, dates, and navigation cues."
+      }
+    },
+    "elevation": {
+      "philosophy": "Flat modern journal surface. Depth comes from grid, type, whitespace, and 1px rules, not shadows.",
+      "shadows": {}
+    },
+    "motion": {
+      "philosophy": "No motion tokens currently ship. Future motion should be subtle, respect reduced motion, and avoid animating layout properties."
+    },
+    "breakpoints": {
+      "content-grid": "900px",
+      "hero-grid": "820px",
+      "post-row": "640px",
+      "mobile-shell": "520px"
+    },
+    "components": {
+      "site-shell": {
+        "selector": ".site-shell",
+        "css": "width: min(100% - 32px, 1120px); margin: 0 auto; padding: 48px 0 64px;"
+      },
+      "hero": {
+        "selector": ".home-hero",
+        "css": "border-bottom: 1px solid var(--border); padding-top: 24px; padding-bottom: 40px;"
+      },
+      "post-preview": {
+        "selector": ".post-preview",
+        "css": "border-bottom: 1px solid var(--border);"
+      },
+      "post-preview-link": {
+        "selector": ".post-preview a",
+        "css": "display: grid; gap: 16px; padding: 24px 0; text-decoration: none;"
+      },
+      "post-preview-hover": {
+        "selector": ".post-preview a:hover h3",
+        "css": "color: var(--accent);"
+      },
+      "topic-chip": {
+        "selector": ".topic-list li",
+        "css": "border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px;"
+      }
+    },
+    "narrative": {
+      "northStar": "Signal Journal",
+      "componentPhilosophy": "Spacious article-first layout with strong orange hierarchy, teal interaction, and small color signals.",
+      "dos": [
+        "Use Header Orange #f05a28 for primary hierarchy.",
+        "Keep the base surface clean with #f8faf8, not beige or textured paper.",
+        "Use Link Teal #008f8a for links, hover, and key interaction moments."
+      ],
+      "donts": [
+        "Do not make this look like a generic SaaS landing page.",
+        "Do not make it an over-serious engineering blog.",
+        "Do not use neon developer-portfolio styling.",
+        "Do not turn the site into a corporate documentation surface.",
+        "Do not add card grids, hero metrics, gradient text, glassmorphism, or colored side-stripe borders.",
+        "Do not return to warm paper, sticky-note, spiral-notebook, or old stationery motifs."
+      ]
+    }
+  }
+}

@@ -19,24 +19,30 @@ const { Content } = await render(post);
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
     <title>{post.data.title} | Andrew Stewart</title>
     <meta name="description" content={post.data.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <main class="site-shell">
+    <main class="site-shell article-shell">
+      <a class="back-link" href="/">Back to writing</a>
       <article class="post">
-        <a class="back-link" href="/">Back to posts</a>
         <header class="post-header">
+          <p class="eyebrow">Field note</p>
           <h1>{post.data.title}</h1>
-          <time datetime={post.data.pubDate.toISOString()}>
-            {post.data.pubDate.toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "long",
-              year: "numeric"
-            })}
-          </time>
+          <div class="post-meta">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              })}
+            </time>
+            <span>Andrew Stewart</span>
+          </div>
+          <p class="post-description">{post.data.description}</p>
         </header>
         <div class="post-body">
           <Content />

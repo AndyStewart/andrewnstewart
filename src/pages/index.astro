@@ -6,46 +6,115 @@ const posts = await getCollection("blog");
 const sortedPosts = posts.sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+const featuredPost = sortedPosts[0];
+const writingThemes = [
+  "Software design",
+  "Delivery lessons",
+  "Developer tools",
+  "What worked"
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
     <title>Andrew Stewart</title>
     <meta name="description" content="Personal notes and writing by Andrew Stewart." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <main class="site-shell">
-      <header class="site-header">
-        <p class="eyebrow">Personal Blog</p>
-        <h1>Andrew Stewart</h1>
-        <p class="intro">
-          Notes on software, projects, and things worth writing down.
-        </p>
+      <header class="site-header home-hero">
+        <div class="hero-kicker">
+          <span>Andrew Stewart</span>
+          <span>Software notes</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-primary">
+            <p class="eyebrow">Personal developer journal</p>
+            <h1>Practical notes from building software.</h1>
+          </div>
+          <div class="hero-secondary">
+            <p class="intro">
+              I write about software projects, delivery decisions, and the small lessons that become useful once the code is in front of real people.
+            </p>
+            <a class="text-link" href="#latest-posts">Read the latest</a>
+          </div>
+        </div>
       </header>
 
-      <section class="post-list" aria-labelledby="latest-posts">
-        <h2 id="latest-posts">Latest Posts</h2>
-        {
-          sortedPosts.map((post) => (
-            <article class="post-preview">
-              <a href={`/blog/${post.slug}/`}>
-                <h3>{post.data.title}</h3>
-                <time datetime={post.data.pubDate.toISOString()}>
-                  {post.data.pubDate.toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                  })}
-                </time>
-                <p>{post.data.description}</p>
-              </a>
-            </article>
-          ))
-        }
+      {
+        featuredPost && (
+          <section class="feature-panel" aria-labelledby="featured-writing">
+            <p class="section-marker">Featured</p>
+            <div>
+              <h2 id="featured-writing">{featuredPost.data.title}</h2>
+              <p>{featuredPost.data.description}</p>
+            </div>
+            <a class="button-link" href={`/blog/${featuredPost.slug}/`}>Read article</a>
+          </section>
+        )
+      }
+
+      <section class="content-grid" aria-label="Site overview">
+        <section class="post-list" aria-labelledby="latest-posts">
+          <div class="section-heading">
+            <p class="section-marker">Index</p>
+            <h2 id="latest-posts">Latest writing</h2>
+          </div>
+          {
+            sortedPosts.length > 0 ? (
+              sortedPosts.map((post, index) => (
+                <article class="post-preview">
+                  <a href={`/blog/${post.slug}/`}>
+                    <span class="post-number">{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3>{post.data.title}</h3>
+                      <time datetime={post.data.pubDate.toISOString()}>
+                        {post.data.pubDate.toLocaleDateString("en-GB", {
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric"
+                        })}
+                      </time>
+                      <p>{post.data.description}</p>
+                    </div>
+                  </a>
+                </article>
+              ))
+            ) : (
+              <div class="empty-state">
+                <h3>Writing starts here.</h3>
+                <p>New notes will appear as they are published.</p>
+              </div>
+            )
+          }
+        </section>
+
+        <aside class="side-rail" aria-label="About this site">
+          <section class="rail-section">
+            <p class="section-marker">Themes</p>
+            <ul class="topic-list">
+              {writingThemes.map((theme) => <li>{theme}</li>)}
+            </ul>
+          </section>
+
+          <section class="rail-section about-panel">
+            <p class="section-marker">About</p>
+            <p>
+              I share what I learn while working through real software problems: the tradeoffs, mistakes, patterns, and decisions worth keeping.
+            </p>
+          </section>
+
+          <section class="rail-section contact-panel">
+            <p class="section-marker">Contact</p>
+            <p>Find me through the places this site links to as it grows.</p>
+          </section>
+        </aside>
       </section>
     </main>
   </body>

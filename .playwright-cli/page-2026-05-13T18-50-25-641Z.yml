@@ -1,0 +1,12 @@
+- main [ref=e2]:
+  - link "Back to writing" [ref=e3] [cursor=pointer]:
+    - /url: /
+  - article [ref=e4]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: Field note
+      - heading "Hello, World" [level=1] [ref=e7]
+      - generic [ref=e8]:
+        - time [ref=e9]: 13 May 2026
+        - generic [ref=e10]: Andrew Stewart
+      - paragraph [ref=e11]: Starting a new personal blog.
+    - paragraph [ref=e13]: This is the first post on the new blog.
